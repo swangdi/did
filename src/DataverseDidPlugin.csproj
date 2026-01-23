@@ -14,8 +14,8 @@
     <!-- Azure Identity for Managed Identity support -->
     <PackageReference Include="Azure.Identity" Version="1.11.0" />
     
-    <!-- JSON parsing -->
-    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+    <!-- JSON parsing - Updated to 8.0.5 to fix CVE-2024-43485 and CVE-2024-30105 -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
 </Project>
