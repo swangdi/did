@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DataverseDidPlugin</AssemblyName>
+    <RootNamespace>DataverseDidPlugin</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Dataverse SDK packages -->
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+    
+    <!-- Azure Identity and Key Vault for Managed Identity support -->
+    <PackageReference Include="Azure.Identity" Version="1.11.0" />
+    <PackageReference Include="Azure.Security.KeyVault.Secrets" Version="4.5.0" />
+    
+    <!-- JSON parsing -->
+    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+    
+    <!-- JWT token handling (if needed for credential verification) -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.3.1" />
+  </ItemGroup>
+
+</Project>
