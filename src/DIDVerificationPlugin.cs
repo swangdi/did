@@ -1,12 +1,11 @@
 using System;
-using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Xrm.Sdk;
 using Azure.Identity;
-using Azure.Security.KeyVault.Secrets;
+
 
 namespace DataverseDidPlugin
 {
@@ -16,8 +15,8 @@ namespace DataverseDidPlugin
     /// </summary>
     public class DIDVerificationPlugin : IPlugin
     {
-        private const string KeyVaultUrl = "https://your-keyvault.vault.azure.net/";
         private const string DidResolverEndpoint = "https://dev.uniresolver.io/1.0/identifiers/";
+
 
         /// <summary>
         /// Executes the plugin logic
@@ -187,19 +186,6 @@ namespace DataverseDidPlugin
                 tracingService.Trace($"Error verifying DID: {ex.Message}");
                 return false;
             }
-        }
-
-        /// <summary>
-        /// Retrieves a secret from Azure Key Vault using managed identity
-        /// </summary>
-        private async Task<string> GetKeyVaultSecretAsync(string secretName)
-        {
-            // Use managed identity - no connection strings or keys needed!
-            var credential = new DefaultAzureCredential();
-            var client = new SecretClient(new Uri(KeyVaultUrl), credential);
-
-            KeyVaultSecret secret = await client.GetSecretAsync(secretName);
-            return secret.Value;
         }
     }
 }
